@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-0: #0a0a0a;
+  --bg-1: #141414;
+  --bg-2: #1e1e1e;
+  --bg-3: #282828;
+  --border: #333333;
+  --text-1: #f2f2f2;
+  --text-2: #9ca3af;
+  --text-3: #6b7280;
+  --blue: #3b82f6;
+  --green: #22c55e;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --purple: #a855f7;
+  --orange: #f97316;
+  
+  --font-inter: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--bg-0);
+  color: var(--text-1);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bg-3);
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+/* Blue pulsing animation for origin marker */
+@keyframes bluePulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgba(59, 130, 246, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+.pulse-marker-blue {
+  width: 16px;
+  height: 16px;
+  background-color: var(--blue);
+  border: 2.5px solid #ffffff;
+  border-radius: 50%;
+  animation: bluePulse 2s infinite;
+}
+
+/* Custom transitions */
+.transition-hover {
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Route Dash/Dotted animations */
+@keyframes routeDashRotate {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.route-dashed {
+  animation: routeDashRotate 1.5s linear infinite !important;
+}
+
+.route-dotted {
+  animation: routeDashRotate 2.5s linear infinite !important;
+}
+
+/* Leaflet dark theme customization */
+.leaflet-container {
+  background: var(--bg-0) !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+  background-color: var(--bg-2) !important;
+  color: var(--text-1) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 16px !important;
+  transition: background-color 150ms;
+}
+
+.leaflet-control-zoom-in:hover,
+.leaflet-control-zoom-out:hover {
+  background-color: var(--bg-3) !important;
+  color: #ffffff !important;
+}
+
+/* Hide default attribution */
+.leaflet-control-attribution {
+  display: none !important;
+}
+
+/* Leaflet Cluster styles override */
+.marker-cluster-small {
+  background-color: rgba(245, 158, 11, 0.6) !important;
+}
+.marker-cluster-small div {
+  background-color: rgba(245, 158, 11, 0.9) !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+.marker-cluster-medium {
+  background-color: rgba(249, 115, 22, 0.6) !important;
+}
+.marker-cluster-medium div {
+  background-color: rgba(249, 115, 22, 0.9) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+.marker-cluster-large {
+  background-color: rgba(239, 68, 68, 0.6) !important;
+}
+.marker-cluster-large div {
+  background-color: rgba(239, 68, 68, 0.9) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* Skeleton Loading Animation */
+@keyframes skeletonPulse {
+  0%, 100% {
+    background-color: var(--bg-2);
+  }
+  50% {
+    background-color: var(--bg-3);
+  }
+}
+
+.skeleton {
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+/* Leaflet popup customization */
+.leaflet-popup-content-wrapper {
+  background: var(--bg-1) !important;
+  color: var(--text-1) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5) !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px !important;
+  line-height: inherit !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--bg-1) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* =========================================================
+   GLOBAL FORM INPUT OVERRIDES
+   Ensure all inputs always render visible text on dark BG
+   ========================================================= */
+input,
+textarea,
+select {
+  color: #f2f2f2 !important;
+  background-color: var(--bg-2) !important;
+  border-color: var(--border) !important;
+  caret-color: #f2f2f2 !important;
+  -webkit-text-fill-color: #f2f2f2 !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-3) !important;
+  -webkit-text-fill-color: var(--text-3) !important;
+  opacity: 1 !important;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/* Autocomplete (browser autofill) dark override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-2) inset !important;
+  -webkit-text-fill-color: #f2f2f2 !important;
+  caret-color: #f2f2f2 !important;
+  border-color: var(--border) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
